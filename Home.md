@@ -29,8 +29,9 @@ $ git clone https://github.com/etorth/mir2x.git
 $ cd mir2x
 ```
 
-### 0x05. 有3处需要手动修改：
-- 1. 工程根目录中的 `CMakeLists.txt` 文件: 调整C++版本
+### 0x05. 有3处需要手动修改
+
+- 1. 文件 `mir2x/CMakeLists.txt` : 调整C++版本
 
 `SET(CMAKE_CXX_STANDARD 23)`
 
@@ -38,7 +39,7 @@ $ cd mir2x
 
 `SET(CMAKE_CXX_STANDARD 20)`
 
-- 2. 15行：
+- 2. 文件 **mir2x/client/src/CMakeLists.txt**：15行：
 
 `TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} )`
 
@@ -46,8 +47,7 @@ $ cd mir2x
 
 `TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} ${CMAKE_DL_LIBS} )`
 
-- 3. 补上`std::mutex`头文件
-**client/src/sdldevice.hpp**
+- 3. 文件 **mir2x/client/src/sdldevice.hpp**：补上`std::mutex`头文件
 ```
 #pragma once
 #include <array>
