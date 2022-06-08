@@ -54,7 +54,7 @@ $ cd mir2x
 #include <vector>
 #include <algorithm>
 #include <unordered_map>
-//补上`std::mutex`头文件
+//补上 std::mutex 头文件
 #include <mutex>
 #include <SDL2/SDL.h>
 ```
