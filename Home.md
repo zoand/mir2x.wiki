@@ -31,14 +31,15 @@ $ cd mir2x
 
 ### 0x05. 有3处需要手动修改：
 - 1. 工程根目录中的 `CMakeLists.txt` 文件: 调整C++版本
-SET(CMAKE_CXX_STANDARD 23)
+
+`SET(CMAKE_CXX_STANDARD 23)`
 改为
-SET(CMAKE_CXX_STANDARD 20)
+`SET(CMAKE_CXX_STANDARD 20)`
 
 - 2. 15行：
-TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} )
+`TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} )`
 改为：
-TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} ${CMAKE_DL_LIBS} )
+`TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} ${CMAKE_DL_LIBS} )`
 
 - 3. 补上`std::mutex`头文件
 **client/src/sdldevice.hpp**
