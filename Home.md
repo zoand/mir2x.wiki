@@ -1,17 +1,27 @@
 附上顺利编译安装完成的过程
 ======
 
+### 环境
+>
+系统：windows-10-wsl2-ubuntu20.04
+CPU: i5-9600KF
+内存：16G
+全程时间：10分钟（make -j4）
+
 ### 安装并启用gcc-10为默认编译器：
+```
 sudo apt update -y
 sudo apt upgrade -y
 sudo apt install -y build-essential
 sudo apt install -y gcc-10 g++-10 cpp-10
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 100 --slave /usr/bin/g++ g++ /usr/bin/g++-10 --slave /usr/bin/gcov gcov /usr/bin/gcov-10
-
+```
 ### 安装git-lfg
+```
 curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
 sudo apt install git-lfs
 git lfs install
+```
 
 ### clone到本地：
 $ git clone https://github.com/etorth/mir2x.git
