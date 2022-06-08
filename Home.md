@@ -24,13 +24,26 @@ sudo apt install git-lfs
 git lfs install
 ```
 
-### 0x04. clone到本地：
+### 0x04. 安装依赖
+```
+apt install -y \
+libsdl2-dev \
+libsdl2-image-dev \
+libsdl2-mixer-dev \
+libsdl2-ttf-dev \
+libsdl2-gfx-dev \
+libpng-dev \
+liblua5.3-dev \
+libfltk1.3-dev
+```
+
+### 0x05. clone到本地：
 ```
 $ git clone https://github.com/etorth/mir2x.git
 $ cd mir2x
 ```
 
-### 0x05. 有3处需要手动修改
+### 0x06. 有3处需要手动修改
 
 - 1. 文件 `mir2x/CMakeLists.txt` : 调整C++版本
 
@@ -60,7 +73,7 @@ $ cd mir2x
 #include <SDL2/SDL.h>
 ```
 
-### 0x06. 开始编译(make -j4 启动4线程编译)：
+### 0x07. 开始编译(make -j4 启动4线程编译)：
 ```
 $ mkdir build
 $ cd build
