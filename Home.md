@@ -2,11 +2,11 @@
 ------
 
 ### 0x01. 环境
->
-系统：windows-10-wsl2-ubuntu20.04
-CPU: i5-9600KF
-内存：16G
-全程时间：10分钟（make -j4）
+
+> 系统：windows-10-wsl2-ubuntu20.04
+> CPU: i5-9600KF
+> 内存：16G
+> 全程时间：10分钟（make -j4）
 
 ### 0x02. 安装并启用gcc-10为默认编译器：
 ```
@@ -29,8 +29,8 @@ $ git clone https://github.com/etorth/mir2x.git
 $ cd mir2x
 ```
 
-### 0x05. 修改工程根目录中的CMakeLists.txt文件：
-- 1. 调整C++版本
+### 0x05. 有3处需要手动修改：
+- 1. 工程根目录中的 `CMakeLists.txt` 文件: 调整C++版本
 SET(CMAKE_CXX_STANDARD 23)
 改为
 SET(CMAKE_CXX_STANDARD 20)
@@ -53,7 +53,7 @@ TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} ${CMAKE_DL_LIBS} )
 #include <SDL2/SDL.h>
 ```
 
-### 开始编译(make -j4 启动4线程编译)：
+### 0x06. 开始编译(make -j4 启动4线程编译)：
 ```
 $ mkdir build
 $ cd build
