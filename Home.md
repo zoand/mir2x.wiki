@@ -1,0 +1,50 @@
+附上顺利编译安装完成的过程
+======
+
+### 安装并启用gcc-10为默认编译器：
+sudo apt update -y
+sudo apt upgrade -y
+sudo apt install -y build-essential
+sudo apt install -y gcc-10 g++-10 cpp-10
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 100 --slave /usr/bin/g++ g++ /usr/bin/g++-10 --slave /usr/bin/gcov gcov /usr/bin/gcov-10
+
+### 安装git-lfg
+curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | sudo bash
+sudo apt install git-lfs
+git lfs install
+
+### clone到本地：
+$ git clone https://github.com/etorth/mir2x.git
+$ cd mir2x
+
+### 修改工程根目录中的CMakeLists.txt文件：
+#### 0x01
+SET(CMAKE_CXX_STANDARD 23)
+改为
+SET(CMAKE_CXX_STANDARD 20)
+
+#### 0x02
+15行：
+TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} )
+改为：
+TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} ${CMAKE_DL_LIBS} )
+
+#### 0x03
+client/src/sdldevice.hpp
+```
+#pragma once
+#include <array>
+#include <vector>
+#include <algorithm>
+#include <unordered_map>
+//补上`std::mutex`头文件
+#include <mutex>
+#include <SDL2/SDL.h>
+```
+
+### 开始编译(make -j4 启动4线程编译)：
+$ mkdir build
+$ cd build
+$ cmake .. -DCMAKE_INSTALL_PREFIX=install
+$ make -j4
+$ make install
