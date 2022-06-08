@@ -54,8 +54,10 @@ TARGET_LINK_LIBRARIES(client ${LUA_LIBRARIES} ${CMAKE_DL_LIBS} )
 ```
 
 ### 开始编译(make -j4 启动4线程编译)：
+```
 $ mkdir build
 $ cd build
 $ cmake .. -DCMAKE_INSTALL_PREFIX=install
 $ make -j4
 $ make install
+```
